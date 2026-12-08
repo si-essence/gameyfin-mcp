@@ -1,0 +1,614 @@
+{
+  "project": "gameyfin/gameyfin",
+  "version": "2.8.2",
+  "tag": "v2.8.2",
+  "commit": "e1d827a543706b6f40f7256e1faa9c4890d74fec",
+  "imageCommit": "3321a62ada3721653cc60a58ba3d6156f987bd6b",
+  "license": "AGPL-3.0",
+  "note": "Hand-written method, path, and one-line summaries. No upstream source, OpenAPI document, schema, or description text.",
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/v1/instance",
+      "summary": "Read the instance version, build time, and source commit.",
+      "tool": "gameyfin_instance",
+      "action": "info",
+      "write": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/health",
+      "summary": "Read whether the instance reports itself up. A failed check answers 503.",
+      "tool": "gameyfin_instance",
+      "action": "health",
+      "write": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/tasks",
+      "summary": "List known background task keys. Needs the admin tasks:read scope.",
+      "tool": "gameyfin_instance",
+      "action": "tasks",
+      "write": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/task-runs",
+      "summary": "List task runs. Optional taskId limits the page. Needs the admin tasks:read scope.",
+      "tool": "gameyfin_instance",
+      "action": "task_runs",
+      "write": false,
+      "query": [
+        {
+          "name": "taskId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "page",
+          "type": "int",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "int",
+          "required": false
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/task-runs/{id}",
+      "summary": "Read one task run by id. Needs the admin tasks:read scope.",
+      "tool": "gameyfin_instance",
+      "action": "task_run",
+      "write": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/platforms",
+      "summary": "List platform codes the catalog accepts. Needs games:read.",
+      "tool": "gameyfin_catalog",
+      "action": "platforms",
+      "write": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/metadata-options",
+      "summary": "List metadata choice lists used by games. Needs games:read.",
+      "tool": "gameyfin_catalog",
+      "action": "metadata_options",
+      "write": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/games",
+      "summary": "List games. q searches titles. page is zero-based. Needs games:read.",
+      "tool": "gameyfin_games",
+      "action": "list",
+      "write": false,
+      "query": [
+        {
+          "name": "q",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "libraryId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "collectionId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "platform",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "externalProvider",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "externalId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "page",
+          "type": "int",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "int",
+          "required": false
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/games/index",
+      "summary": "Read a compact id index of games. Needs games:read.",
+      "tool": "gameyfin_games",
+      "action": "index",
+      "write": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/games/{id}",
+      "summary": "Read one game by id. Needs games:read.",
+      "tool": "gameyfin_games",
+      "action": "get",
+      "write": false
+    },
+    {
+      "method": "PATCH",
+      "path": "/v1/games/{id}",
+      "summary": "Merge-patch game text and list fields. Needs games:write.",
+      "tool": "gameyfin_games",
+      "action": "update",
+      "write": true,
+      "contentType": "merge-patch",
+      "body": [
+        {
+          "name": "document",
+          "type": "document",
+          "required": true
+        }
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/games/{id}/media",
+      "summary": "Upload or replace a game image.",
+      "exclude": true,
+      "reason": "Multipart image upload. This connector never sends file bytes."
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/games/{id}",
+      "summary": "Remove a game from the catalog. Needs games:delete. The library files stay on disk.",
+      "tool": "gameyfin_games",
+      "action": "delete",
+      "write": true,
+      "destructive": true
+    },
+    {
+      "method": "GET",
+      "path": "/v1/libraries",
+      "summary": "List libraries without filesystem paths. Needs libraries:read.",
+      "tool": "gameyfin_libraries",
+      "action": "list",
+      "write": false,
+      "query": [
+        {
+          "name": "page",
+          "type": "int",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "int",
+          "required": false
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/libraries/{id}",
+      "summary": "Read one library without filesystem paths. Needs libraries:read.",
+      "tool": "gameyfin_libraries",
+      "action": "get",
+      "write": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/libraries/{id}/configuration",
+      "summary": "Read a library including its directories.",
+      "exclude": true,
+      "reason": "Returns host filesystem paths. Left out so a read cannot disclose directories."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/libraries",
+      "summary": "Create a library from directory records. Needs libraries:write. scanAfterCreation also needs libraries:scan.",
+      "tool": "gameyfin_libraries",
+      "action": "create",
+      "write": true,
+      "body": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "directories",
+          "type": "directories",
+          "required": true
+        },
+        {
+          "name": "platforms",
+          "type": "string_list",
+          "required": false
+        },
+        {
+          "name": "scanAfterCreation",
+          "type": "bool",
+          "required": false
+        }
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/v1/libraries/{id}",
+      "summary": "Merge-patch a library. Needs libraries:write.",
+      "tool": "gameyfin_libraries",
+      "action": "update",
+      "write": true,
+      "contentType": "merge-patch",
+      "body": [
+        {
+          "name": "document",
+          "type": "document",
+          "required": true
+        }
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/libraries/{id}",
+      "summary": "Delete a library. Needs libraries:delete. Answers with a task run.",
+      "tool": "gameyfin_libraries",
+      "action": "delete",
+      "write": true,
+      "destructive": true
+    },
+    {
+      "method": "POST",
+      "path": "/v1/libraries/{id}/scans",
+      "summary": "Queue a QUICK or FULL library scan. Needs libraries:scan.",
+      "tool": "gameyfin_libraries",
+      "action": "scan",
+      "write": true,
+      "body": [
+        {
+          "name": "type",
+          "type": "scan_type",
+          "required": false
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/collections",
+      "summary": "List collections. Needs collections:read.",
+      "tool": "gameyfin_collections",
+      "action": "list",
+      "write": false,
+      "query": [
+        {
+          "name": "page",
+          "type": "int",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "int",
+          "required": false
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/collections/{id}",
+      "summary": "Read one collection. Needs collections:read.",
+      "tool": "gameyfin_collections",
+      "action": "get",
+      "write": false
+    },
+    {
+      "method": "POST",
+      "path": "/v1/collections",
+      "summary": "Create a collection. Needs collections:write.",
+      "tool": "gameyfin_collections",
+      "action": "create",
+      "write": true,
+      "body": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/v1/collections/{id}",
+      "summary": "Merge-patch a collection name or description. Needs collections:write.",
+      "tool": "gameyfin_collections",
+      "action": "update",
+      "write": true,
+      "contentType": "merge-patch",
+      "body": [
+        {
+          "name": "document",
+          "type": "document",
+          "required": true
+        }
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/collections/{id}",
+      "summary": "Delete a collection. Needs collections:delete. Games in it are kept.",
+      "tool": "gameyfin_collections",
+      "action": "delete",
+      "write": true,
+      "destructive": true
+    },
+    {
+      "method": "GET",
+      "path": "/v1/collections/{id}/games",
+      "summary": "List games in one collection. Needs collections:read.",
+      "tool": "gameyfin_collections",
+      "action": "games",
+      "write": false,
+      "query": [
+        {
+          "name": "page",
+          "type": "int",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "int",
+          "required": false
+        }
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/collections/{id}/games/{gameId}",
+      "summary": "Add a game to a collection. Needs collections:write. Repeating it is a no-op.",
+      "tool": "gameyfin_collections",
+      "action": "add_game",
+      "write": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/collections/{id}/games/{gameId}",
+      "summary": "Remove a game from a collection. Needs collections:write. The game stays in the catalog.",
+      "tool": "gameyfin_collections",
+      "action": "remove_game",
+      "write": true
+    },
+    {
+      "method": "GET",
+      "path": "/v1/requests",
+      "summary": "List game requests. Needs requests:read.",
+      "tool": "gameyfin_requests",
+      "action": "list",
+      "write": false,
+      "query": [
+        {
+          "name": "page",
+          "type": "int",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "int",
+          "required": false
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/requests/{id}",
+      "summary": "Read one game request. Needs requests:read.",
+      "tool": "gameyfin_requests",
+      "action": "get",
+      "write": false
+    },
+    {
+      "method": "POST",
+      "path": "/v1/requests",
+      "summary": "Create a game request. A personal access token is required.",
+      "tool": "gameyfin_requests",
+      "action": "create",
+      "write": true,
+      "warning": "A service key is rejected. Use a personal access token.",
+      "body": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "platform",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "release",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/v1/requests/{id}/status",
+      "summary": "Set a request status. Needs requests:write. Fulfilled requests stay fulfilled.",
+      "tool": "gameyfin_requests",
+      "action": "set_status",
+      "write": true,
+      "body": [
+        {
+          "name": "status",
+          "type": "status",
+          "required": true
+        }
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/requests/{id}",
+      "summary": "Delete a request. Needs requests:delete. The owner or an admin may delete it.",
+      "tool": "gameyfin_requests",
+      "action": "delete",
+      "write": true,
+      "destructive": true
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/requests/{id}/vote",
+      "summary": "Add the caller vote on a request. A personal access token is required.",
+      "tool": "gameyfin_requests",
+      "action": "vote",
+      "write": true,
+      "warning": "A service key is rejected. Use a personal access token."
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/requests/{id}/vote",
+      "summary": "Remove the caller vote on a request. A personal access token is required.",
+      "tool": "gameyfin_requests",
+      "action": "unvote",
+      "write": true,
+      "warning": "A service key is rejected. Use a personal access token."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/download-providers",
+      "summary": "List download provider metadata. Needs downloads:read. No file bytes are returned.",
+      "tool": "gameyfin_downloads",
+      "action": "providers",
+      "write": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/games/{id}/download",
+      "summary": "Fetch a game file or a remote link.",
+      "exclude": true,
+      "reason": "May stream a game binary. This connector never downloads file bytes. Provider metadata is the downloads tool."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/games/{id}/images/{imageId}",
+      "summary": "Fetch one game image.",
+      "exclude": true,
+      "reason": "Streams an image binary. This connector does not fetch file bytes."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/me",
+      "summary": "Read the personal access token user. A service key is rejected.",
+      "tool": "gameyfin_users",
+      "action": "me",
+      "write": false,
+      "warning": "A service key is rejected. Use a personal access token."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/users",
+      "summary": "List users. Needs users:read. Full profiles need an admin personal token.",
+      "tool": "gameyfin_users",
+      "action": "list",
+      "write": false,
+      "query": [
+        {
+          "name": "page",
+          "type": "int",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "int",
+          "required": false
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/users/{id}",
+      "summary": "Read one user by id. Needs users:read.",
+      "tool": "gameyfin_users",
+      "action": "get",
+      "write": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/users/by-username/{username}",
+      "summary": "Read one user by username. Needs users:read.",
+      "tool": "gameyfin_users",
+      "action": "by_username",
+      "write": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/metadata/search",
+      "summary": "Search remote metadata providers.",
+      "exclude": true,
+      "reason": "Calls outbound metadata providers. Left out so a read does not contact those services."
+    }
+  ],
+  "outsideRest": [
+    {
+      "surface": "hilla-credentials",
+      "reason": "API key list and create live on the browser CredentialEndpoint. That endpoint rejects X-API-Key and requires a session. List views omit the secret. There is no /v1 key route, so this connector does not list or mint keys."
+    },
+    {
+      "surface": "setup",
+      "reason": "First-admin registration is a setup endpoint outside /v1."
+    },
+    {
+      "surface": "ui",
+      "reason": "The Vaadin UI, login form, and static assets are not /v1 routes."
+    },
+    {
+      "surface": "management",
+      "reason": "The management port is separate from the /v1 API."
+    }
+  ]
+}

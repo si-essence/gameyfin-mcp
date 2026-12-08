@@ -1,0 +1,362 @@
+{
+  "source": {
+    "project": "gameyfin/gameyfin",
+    "version": "2.8.2",
+    "tag": "v2.8.2",
+    "commit": "e1d827a543706b6f40f7256e1faa9c4890d74fec",
+    "imageCommit": "3321a62ada3721653cc60a58ba3d6156f987bd6b",
+    "license": "AGPL-3.0"
+  },
+  "mapped": 38,
+  "excluded": 5,
+  "aliases": ["approve", "reject"],
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/v1/instance",
+      "tool": "gameyfin_instance",
+      "action": "info",
+      "write": false,
+      "alias": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/health",
+      "tool": "gameyfin_instance",
+      "action": "health",
+      "write": false,
+      "alias": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/tasks",
+      "tool": "gameyfin_instance",
+      "action": "tasks",
+      "write": false,
+      "alias": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/task-runs",
+      "tool": "gameyfin_instance",
+      "action": "task_runs",
+      "write": false,
+      "alias": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/task-runs/{id}",
+      "tool": "gameyfin_instance",
+      "action": "task_run",
+      "write": false,
+      "alias": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/platforms",
+      "tool": "gameyfin_catalog",
+      "action": "platforms",
+      "write": false,
+      "alias": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/metadata-options",
+      "tool": "gameyfin_catalog",
+      "action": "metadata_options",
+      "write": false,
+      "alias": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/games",
+      "tool": "gameyfin_games",
+      "action": "list",
+      "write": false,
+      "alias": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/games/index",
+      "tool": "gameyfin_games",
+      "action": "index",
+      "write": false,
+      "alias": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/games/{id}",
+      "tool": "gameyfin_games",
+      "action": "get",
+      "write": false,
+      "alias": false
+    },
+    {
+      "method": "PATCH",
+      "path": "/v1/games/{id}",
+      "tool": "gameyfin_games",
+      "action": "update",
+      "write": true,
+      "alias": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/games/{id}",
+      "tool": "gameyfin_games",
+      "action": "delete",
+      "write": true,
+      "alias": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/libraries",
+      "tool": "gameyfin_libraries",
+      "action": "list",
+      "write": false,
+      "alias": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/libraries/{id}",
+      "tool": "gameyfin_libraries",
+      "action": "get",
+      "write": false,
+      "alias": false
+    },
+    {
+      "method": "POST",
+      "path": "/v1/libraries",
+      "tool": "gameyfin_libraries",
+      "action": "create",
+      "write": true,
+      "alias": false
+    },
+    {
+      "method": "PATCH",
+      "path": "/v1/libraries/{id}",
+      "tool": "gameyfin_libraries",
+      "action": "update",
+      "write": true,
+      "alias": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/libraries/{id}",
+      "tool": "gameyfin_libraries",
+      "action": "delete",
+      "write": true,
+      "alias": false
+    },
+    {
+      "method": "POST",
+      "path": "/v1/libraries/{id}/scans",
+      "tool": "gameyfin_libraries",
+      "action": "scan",
+      "write": true,
+      "alias": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/collections",
+      "tool": "gameyfin_collections",
+      "action": "list",
+      "write": false,
+      "alias": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/collections/{id}",
+      "tool": "gameyfin_collections",
+      "action": "get",
+      "write": false,
+      "alias": false
+    },
+    {
+      "method": "POST",
+      "path": "/v1/collections",
+      "tool": "gameyfin_collections",
+      "action": "create",
+      "write": true,
+      "alias": false
+    },
+    {
+      "method": "PATCH",
+      "path": "/v1/collections/{id}",
+      "tool": "gameyfin_collections",
+      "action": "update",
+      "write": true,
+      "alias": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/collections/{id}",
+      "tool": "gameyfin_collections",
+      "action": "delete",
+      "write": true,
+      "alias": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/collections/{id}/games",
+      "tool": "gameyfin_collections",
+      "action": "games",
+      "write": false,
+      "alias": false
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/collections/{id}/games/{gameId}",
+      "tool": "gameyfin_collections",
+      "action": "add_game",
+      "write": true,
+      "alias": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/collections/{id}/games/{gameId}",
+      "tool": "gameyfin_collections",
+      "action": "remove_game",
+      "write": true,
+      "alias": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/requests",
+      "tool": "gameyfin_requests",
+      "action": "list",
+      "write": false,
+      "alias": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/requests/{id}",
+      "tool": "gameyfin_requests",
+      "action": "get",
+      "write": false,
+      "alias": false
+    },
+    {
+      "method": "POST",
+      "path": "/v1/requests",
+      "tool": "gameyfin_requests",
+      "action": "create",
+      "write": true,
+      "alias": false
+    },
+    {
+      "method": "PATCH",
+      "path": "/v1/requests/{id}/status",
+      "tool": "gameyfin_requests",
+      "action": "set_status",
+      "write": true,
+      "alias": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/requests/{id}",
+      "tool": "gameyfin_requests",
+      "action": "delete",
+      "write": true,
+      "alias": false
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/requests/{id}/vote",
+      "tool": "gameyfin_requests",
+      "action": "vote",
+      "write": true,
+      "alias": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/requests/{id}/vote",
+      "tool": "gameyfin_requests",
+      "action": "unvote",
+      "write": true,
+      "alias": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/download-providers",
+      "tool": "gameyfin_downloads",
+      "action": "providers",
+      "write": false,
+      "alias": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/me",
+      "tool": "gameyfin_users",
+      "action": "me",
+      "write": false,
+      "alias": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/users",
+      "tool": "gameyfin_users",
+      "action": "list",
+      "write": false,
+      "alias": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/users/{id}",
+      "tool": "gameyfin_users",
+      "action": "get",
+      "write": false,
+      "alias": false
+    },
+    {
+      "method": "GET",
+      "path": "/v1/users/by-username/{username}",
+      "tool": "gameyfin_users",
+      "action": "by_username",
+      "write": false,
+      "alias": false
+    },
+    {
+      "method": "PATCH",
+      "path": "/v1/requests/{id}/status",
+      "tool": "gameyfin_requests",
+      "action": "approve",
+      "write": true,
+      "alias": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/v1/requests/{id}/status",
+      "tool": "gameyfin_requests",
+      "action": "reject",
+      "write": true,
+      "alias": true
+    }
+  ],
+  "exclusions": [
+    {
+      "method": "PUT",
+      "path": "/v1/games/{id}/media",
+      "reason": "Multipart image upload. This connector never sends file bytes."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/libraries/{id}/configuration",
+      "reason": "Returns host filesystem paths. Left out so a read cannot disclose directories."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/games/{id}/download",
+      "reason": "May stream a game binary. This connector never downloads file bytes. Provider metadata is the downloads tool."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/games/{id}/images/{imageId}",
+      "reason": "Streams an image binary. This connector does not fetch file bytes."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/metadata/search",
+      "reason": "Calls outbound metadata providers. Left out so a read does not contact those services."
+    }
+  ]
+}
